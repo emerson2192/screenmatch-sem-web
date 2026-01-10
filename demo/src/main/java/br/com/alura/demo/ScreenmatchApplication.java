@@ -1,8 +1,6 @@
 package br.com.alura.demo;
 
-import br.com.alura.demo.model.DadosSerie;
-import br.com.alura.demo.service.ConsumoApi;
-import br.com.alura.demo.service.ConverteDados;
+import br.com.alura.demo.Principal.Principal;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -16,13 +14,9 @@ public class ScreenmatchApplication  implements CommandLineRunner{
 
     @Override
     public void run(String... args) throws Exception {
-        var consumoApi = new ConsumoApi();
-        var json = consumoApi.obterDados("http://www.omdbapi.com/?t=gilmore+girls&Season=&apikey=e3c650b9");
 
-        System.out.println(json);
-        ConverteDados conversor = new ConverteDados();
-        DadosSerie dados = conversor.obterDados(json, DadosSerie.class);
-        System.out.println(dados);
+        Principal principal = new Principal();
+        principal.exibeMenu();
 
     }
 }
