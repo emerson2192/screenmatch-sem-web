@@ -17,6 +17,7 @@ public class ScreenmatchApplication  implements CommandLineRunner{
 
         Principal principal = new Principal();
         principal.exibeMenu();
+        System.out.println("Pra subir o commit");
 
     }
 }
