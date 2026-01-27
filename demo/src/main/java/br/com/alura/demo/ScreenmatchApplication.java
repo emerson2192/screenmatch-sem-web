@@ -1,6 +1,6 @@
 package br.com.alura.demo;
 
-import br.com.alura.demo.principal.Principal;
+import br.com.alura.demo.Principal.Principal;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

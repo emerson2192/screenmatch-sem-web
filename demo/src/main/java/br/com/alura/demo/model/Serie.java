@@ -1,52 +1,83 @@
-package br.com.alura.screenmatch.model;
+package br.com.alura.demo.model;
 
-import br.com.alura.demo.model.DadosSerie;
+
+import br.com.alura.demo.service.traducao.ConsultaMyMemory;
+
+import java.util.OptionalDouble;
 
 public class Serie {
     private String titulo;
     private Integer totalTemporadas;
-    private String avaliacao;
-    private String genero;
+    private Double avaliacao;
+    private Categoria genero;
     private String atores;
     private String poster;
     private String sinopse;
 
-    public Serie(DadosSerie dados) {
-        this.titulo = dados.titulo();
-        this.totalTemporadas = dados.totalTemporadas();
-        this.avaliacao = dados.avaliacao();
-        this.genero = dados.genero();
-        this.atores = dados.atores();
-        this.poster = dados.poster();
-        this.sinopse = dados.sinopse();
+    public Serie(DadosSerie dadosSerie){
+        this.titulo = dadosSerie.titulo();
+        this.totalTemporadas = dadosSerie.totalTemporadas();
+        this.avaliacao = OptionalDouble.of(Double.valueOf(dadosSerie.avaliacao())).orElse(0);
+        this.genero = Categoria.fromString(dadosSerie.genero().split(",")[0].trim());
+        this.atores = dadosSerie.atores();
+        this.poster = dadosSerie.poster();
+        this.sinopse = ConsultaMyMemory.obterTraducao(dadosSerie.sinopse()).trim();
     }
 
     public String getTitulo() {
         return titulo;
     }
 
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
     public Integer getTotalTemporadas() {
         return totalTemporadas;
     }
 
-    public String getAvaliacao() {
+    public void setTotalTemporadas(Integer totalTemporadas) {
+        this.totalTemporadas = totalTemporadas;
+    }
+
+    public Double getAvaliacao() {
         return avaliacao;
     }
 
-    public String getGenero() {
+    public void setAvaliacao(Double avaliacao) {
+        this.avaliacao = avaliacao;
+    }
+
+    public Categoria getGenero() {
         return genero;
+    }
+
+    public void setGenero(Categoria genero) {
+        this.genero = genero;
     }
 
     public String getAtores() {
         return atores;
     }
 
+    public void setAtores(String atores) {
+        this.atores = atores;
+    }
+
     public String getPoster() {
         return poster;
     }
 
+    public void setPoster(String poster) {
+        this.poster = poster;
+    }
+
     public String getSinopse() {
         return sinopse;
+    }
+
+    public void setSinopse(String sinopse) {
+        this.sinopse = sinopse;
     }
 
     @Override
@@ -60,3 +91,4 @@ public class Serie {
                 ", sinopse='" + sinopse + '\'';
     }
 }
+
